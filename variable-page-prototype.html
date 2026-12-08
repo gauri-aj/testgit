@@ -1,0 +1,910 @@
+<title>MTF Codebook Entry</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    /* neutrals */
+    --grey-10:#f2f2f2;
+    --grey-20:#d1d1d1;
+    --grey-50:#b0b0b0;
+    --grey-100:#8f8f8f;
+    --grey-200:#6e6e6e;
+
+    --bg:var(--grey-10);
+    --surface:#ffffff;
+    --surface-2:var(--grey-10);
+    --border:var(--grey-20);
+    --border-soft:#e4e4e4;
+    --ink:#1c1c1c;
+    --ink-muted:var(--grey-200);
+    --ink-faint:var(--grey-100);
+
+    /* ICPSR brand */
+    --primary:#020ba9;
+    --primary-strong:#010877;
+    --secondary:#115bfb;
+    --secondary-strong:#0c46c4;
+    --brand-accent:#bedd5f;
+    --brand-accent-soft:#f2f7de;
+    --on-primary:#ffffff;
+    --on-secondary:#ffffff;
+    --on-accent:#1d2a08;
+
+    /* warning / caution */
+    --warning:#ffbd00;
+    --warning-10:#fff9ed;
+    --warning-20:#fff1d7;
+    --warning-50:#ffe6b5;
+    --warning-100:#ffd98e;
+    --warning-200:#ffc852;
+    --on-warning:#3d2c00;
+
+    --shadow:0 1px 2px rgba(2,11,60,0.06),0 8px 24px -8px rgba(2,11,60,0.12);
+    --shadow-lg:0 4px 12px rgba(2,11,60,0.10),0 24px 48px -16px rgba(2,11,60,0.24);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0b0e1c;
+      --surface:#131829;
+      --surface-2:#1a2138;
+      --border:#2b3352;
+      --border-soft:#212844;
+      --ink:#e8eaf6;
+      --ink-muted:#a4acc9;
+      --ink-faint:#6e7796;
+
+      --primary:#4a5cf0;
+      --primary-strong:#7484ff;
+      --secondary:#3d8dff;
+      --secondary-strong:#6bacff;
+      --brand-accent:#bedd5f;
+      --brand-accent-soft:#232c14;
+      --on-primary:#ffffff;
+      --on-secondary:#ffffff;
+      --on-accent:#1d2a08;
+
+      --warning:#ffbd00;
+      --warning-10:#2b2210;
+      --warning-20:#382b0e;
+      --warning-50:#4a370c;
+      --warning-100:#5c4308;
+      --warning-200:#7a5900;
+      --on-warning:#2b2210;
+
+      --shadow:0 1px 2px rgba(0,0,0,0.3),0 8px 24px -8px rgba(0,0,0,0.5);
+      --shadow-lg:0 4px 16px rgba(0,0,0,0.4),0 24px 48px -16px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0b0e1c;
+    --surface:#131829;
+    --surface-2:#1a2138;
+    --border:#2b3352;
+    --border-soft:#212844;
+    --ink:#e8eaf6;
+    --ink-muted:#a4acc9;
+    --ink-faint:#6e7796;
+
+    --primary:#4a5cf0;
+    --primary-strong:#7484ff;
+    --secondary:#3d8dff;
+    --secondary-strong:#6bacff;
+    --brand-accent:#bedd5f;
+    --brand-accent-soft:#232c14;
+    --on-primary:#ffffff;
+    --on-secondary:#ffffff;
+    --on-accent:#1d2a08;
+
+    --warning:#ffbd00;
+    --warning-10:#2b2210;
+    --warning-20:#382b0e;
+    --warning-50:#4a370c;
+    --warning-100:#5c4308;
+    --warning-200:#7a5900;
+    --on-warning:#2b2210;
+
+    --shadow:0 1px 2px rgba(0,0,0,0.3),0 8px 24px -8px rgba(0,0,0,0.5);
+    --shadow-lg:0 4px 16px rgba(0,0,0,0.4),0 24px 48px -16px rgba(0,0,0,0.6);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--surface);
+    color:var(--ink);
+    font-family:"Public Sans", -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Source Serif 4", Georgia, serif; text-wrap:balance; margin:0;}
+  .mono, .tnum{font-family:"IBM Plex Mono", ui-monospace, monospace; font-variant-numeric:tabular-nums;}
+  a{color:var(--secondary); text-decoration:none;}
+  a:hover{text-decoration:underline; color:var(--secondary-strong);}
+  button{font-family:inherit;}
+  :focus-visible{outline:2px solid var(--secondary); outline-offset:2px; border-radius:4px;}
+
+  .page{max-width:1180px; margin:0 auto; padding-inline:20px;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    background:var(--surface);
+    border-bottom:1px solid var(--border-soft);
+  }
+  .topbar-inner{
+    max-width:1180px; margin:0 auto; padding:14px 20px;
+  }
+  .crumb{font-size:13px; color:var(--ink-muted); display:flex; align-items:center; gap:6px;}
+  .crumb a{color:var(--secondary); font-weight:600;}
+  .crumb a:hover{color:var(--primary);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(180deg, var(--surface-2), var(--bg));
+    border-bottom:4px solid var(--primary);
+    padding-block:32px 28px;
+  }
+  .eyebrow{
+    font-size:11.5px; font-weight:700; letter-spacing:0.09em; text-transform:uppercase;
+    color:var(--secondary-strong); margin-bottom:10px; display:flex; align-items:center; gap:8px;
+  }
+  .var-code{
+    font-family:"IBM Plex Mono", monospace; font-size:11.5px; font-weight:600;
+    background:var(--surface); border:1px solid var(--border); color:var(--ink-muted);
+    padding:2px 8px; border-radius:5px; letter-spacing:0.02em;
+  }
+  .hero-top{display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap;}
+  .hero-title-block{flex:1; min-width:260px;}
+  h1.var-label{font-size:clamp(26px,4vw,36px); font-weight:700; line-height:1.15; color:var(--primary);}
+  .var-name{color:var(--ink-muted); font-weight:400; font-family:"IBM Plex Mono", monospace; font-size:0.55em; letter-spacing:0.02em; display:block; margin-bottom:4px;}
+
+  .type-badge{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:11.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;
+    padding:6px 12px; border-radius:100px; white-space:nowrap;
+  }
+  .type-badge.numeric{ background:var(--secondary); color:var(--on-secondary); }
+  .type-badge.string{ background:var(--primary); color:var(--on-primary); }
+  .badge-row{display:flex; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap;}
+
+  .question-box{
+    margin-top:18px; padding:14px 16px; background:var(--surface);
+    border:1px solid var(--border-soft); border-left:3px solid var(--secondary);
+    border-radius:8px; max-width:78ch;
+  }
+  .question-box .q-label{
+    font-size:11px; font-weight:600; letter-spacing:0.07em; text-transform:uppercase;
+    color:var(--ink-faint); margin-bottom:5px;
+  }
+  .question-box p{margin:0; font-size:15px; line-height:1.55; color:var(--ink);}
+  .question-box .item-num{color:var(--ink-muted); font-family:"IBM Plex Mono",monospace; font-size:12.5px;}
+
+  .hero-actions{margin-top:22px;}
+  .related-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--primary); color:var(--on-primary); border:none;
+    padding:11px 18px; border-radius:8px; font-size:14px; font-weight:600;
+    cursor:pointer; box-shadow:var(--shadow); white-space:nowrap;
+    transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+  }
+  .related-btn:hover{background:var(--primary-strong); transform:translateY(-1px); box-shadow:var(--shadow-lg);}
+  .related-btn svg{width:15px; height:15px; flex-shrink:0;}
+
+  /* ---------- Provenance ---------- */
+  .provenance{
+    margin-top:26px; background:var(--surface); border:1px solid var(--border-soft);
+    border-radius:10px; padding:16px 18px; box-shadow:var(--shadow);
+  }
+  .provenance-label{
+    font-size:11px; font-weight:600; letter-spacing:0.07em; text-transform:uppercase;
+    color:var(--ink-faint); margin-bottom:12px;
+  }
+  .prov-chain{display:flex; align-items:stretch; gap:0; flex-wrap:wrap;}
+  .prov-item{flex:1; min-width:180px; padding:2px 18px; position:relative;}
+  .prov-item:first-child{padding-left:0;}
+  .prov-item + .prov-item{border-left:1px solid var(--border-soft);}
+  .prov-kind{font-size:11px; font-weight:700; color:var(--secondary-strong); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px;}
+  .prov-name{font-size:14px; color:var(--ink); line-height:1.4;}
+  .prov-name a{color:var(--ink); font-weight:500;}
+  .prov-name a:hover{color:var(--secondary);}
+
+  @media (max-width:720px){
+    .prov-item{border-left:none !important; border-top:1px solid var(--border-soft); padding:12px 0 0;}
+    .prov-item:first-child{border-top:none; padding-top:2px;}
+  }
+
+  /* ---------- Main content ---------- */
+  main{padding-block:32px 56px;}
+  .content-grid{
+    display:grid; grid-template-columns:minmax(260px,1fr) minmax(0,1.7fr);
+    gap:22px; align-items:start;
+  }
+  @media (max-width:860px){ .content-grid{grid-template-columns:1fr;} }
+
+  .sidebar-col{display:flex; flex-direction:column; gap:22px;}
+
+  .panel{
+    background:var(--surface); border:1px solid var(--border-soft); border-radius:12px;
+    box-shadow:var(--shadow); overflow:hidden;
+  }
+  .panel-header{
+    padding:16px 20px; border-bottom:1px solid var(--border-soft);
+    display:flex; align-items:baseline; justify-content:space-between; gap:12px;
+  }
+  .panel-header h2{font-size:17px; font-weight:600; color:var(--ink);}
+  .panel-header .sub{font-size:12.5px; color:var(--ink-muted); font-family:"IBM Plex Mono",monospace;}
+
+  .table-scroll{overflow-x:auto;}
+  table{width:100%; border-collapse:collapse; font-size:14px; min-width:480px;}
+  thead th{
+    text-align:left; font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;
+    color:var(--ink-faint); padding:10px 20px; border-bottom:1px solid var(--border-soft);
+    background:var(--surface-2); position:sticky; top:0;
+  }
+  thead th.num, tbody td.num, thead th.pct, tbody td.pct-cell{text-align:right;}
+  tbody td{padding:11px 20px; border-bottom:1px solid var(--border-soft); vertical-align:middle;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:var(--surface-2);}
+  tbody td.mono{font-family:"IBM Plex Mono",monospace; color:var(--ink-muted); font-size:13px;}
+  tbody td.num{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums;}
+  tr.total-row td{font-weight:600; border-top:1px solid var(--border); background:var(--surface-2);}
+  tr.total-row td.mono{color:var(--ink-faint);}
+
+  .pct-wrap{display:flex; align-items:center; justify-content:flex-end; gap:10px;}
+  .meter-track{width:64px; height:6px; border-radius:4px; background:var(--surface-2); overflow:hidden; flex-shrink:0;}
+  .meter-fill{height:100%; background:var(--secondary); border-radius:4px;}
+  .missing-row .meter-fill{background:var(--warning);}
+  .missing-row td.mono{color:var(--ink-faint);}
+  .pct-num{font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; width:44px; text-align:right;}
+
+  /* ---------- Summary stats ---------- */
+  .stat-list{padding:6px 4px; background:var(--brand-accent-soft);}
+  .stat-row{
+    display:flex; align-items:baseline; justify-content:space-between;
+    padding:10px 20px; border-bottom:1px solid rgba(0,0,0,0.06);
+  }
+  .stat-row:last-child{border-bottom:none;}
+  .stat-name{font-size:13.5px; color:var(--ink-muted);}
+  .stat-value{font-family:"IBM Plex Mono",monospace; font-size:15px; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums;}
+
+  /* ---------- Notes (deprioritized) ---------- */
+  .notes-box{
+    border:1px dashed var(--border); border-radius:10px; padding:14px 16px;
+    background:var(--surface);
+  }
+  .notes-box-label{
+    font-size:11px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase;
+    color:var(--ink-faint); margin-bottom:8px;
+  }
+  .notes-box-body{font-size:12.5px; color:var(--ink-muted); line-height:1.6;}
+  .notes-box-body strong{color:var(--ink-muted); font-weight:600; font-size:12px;}
+  .notes-box-body p{margin:3px 0 12px;}
+  .notes-box-body p:last-child{margin-bottom:0;}
+
+  /* ---------- Drawer overlay ---------- */
+  .scrim{
+    position:fixed; inset:0; background:rgba(2,11,40,0.55);
+    opacity:0; visibility:hidden; transition:opacity .18s ease;
+    z-index:40;
+  }
+  .scrim.open{opacity:1; visibility:visible;}
+
+  .drawer{
+    position:fixed; top:0; left:0; height:100%; width:min(440px,92vw);
+    background:var(--bg); box-shadow:var(--shadow-lg);
+    transform:translateX(-100%); transition:transform .2s ease;
+    z-index:41; display:flex; flex-direction:column;
+    padding-top:env(safe-area-inset-top,0px);
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-head{
+    padding:18px 18px 14px; border-bottom:1px solid var(--border-soft);
+    background:var(--surface);
+    display:flex; align-items:flex-start; justify-content:space-between; gap:10px;
+  }
+  .drawer-head h2{font-size:17px; font-weight:600; color:var(--ink);}
+  .drawer-head .hint{font-size:12.5px; color:var(--ink-muted); margin-top:4px;}
+  .icon-btn{
+    background:transparent; border:none; color:var(--ink-muted); cursor:pointer;
+    width:30px; height:30px; border-radius:7px; display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .icon-btn:hover{background:var(--surface-2); color:var(--ink);}
+
+  .drawer-toolbar{
+    padding:10px 18px; border-bottom:1px solid var(--border-soft);
+    background:var(--surface);
+    display:flex; justify-content:flex-end;
+  }
+  .expand-all{
+    background:none; border:none; color:var(--secondary); font-size:12.5px; font-weight:700; cursor:pointer;
+  }
+  .expand-all:hover{color:var(--secondary-strong); text-decoration:underline;}
+
+  .drawer-body{flex:1; overflow-y:auto; padding:14px 14px 18px;}
+
+  .group{
+    border:1px solid var(--border);
+    border-radius:10px;
+    margin-bottom:10px;
+    overflow:hidden;
+    background:var(--surface);
+  }
+  .group.current-group{border-color:var(--secondary);}
+
+  .group-head{
+    width:100%; background:var(--surface); border:none; cursor:pointer;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:13px 14px; font-size:14px; font-weight:600; color:var(--ink); text-align:left;
+  }
+  .group-head:hover{color:var(--secondary);}
+  .group-head .count{font-size:11.5px; font-weight:600; color:var(--ink-faint); margin-left:auto; margin-right:4px;}
+  .group-head .chev{transition:transform .15s ease; color:var(--ink-faint); flex-shrink:0;}
+  .group-head[aria-expanded="true"]{background:var(--secondary); color:var(--on-secondary);}
+  .group-head[aria-expanded="true"]:hover{color:var(--on-secondary);}
+  .group-head[aria-expanded="true"] .count{color:rgba(255,255,255,0.78);}
+  .group-head[aria-expanded="true"] .chev{color:var(--on-secondary); transform:rotate(180deg);}
+
+  .group-list{display:none; padding:8px 8px 10px; background:var(--surface);}
+  .group-list.open{display:block;}
+  .var-row{
+    display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:8px;
+    cursor:pointer; margin-bottom:2px;
+  }
+  .var-row:hover{background:var(--surface-2);}
+  .var-row .v-code{
+    font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink-muted);
+    min-width:44px; flex-shrink:0;
+  }
+  .var-row .v-label{font-size:13.5px; color:var(--ink); line-height:1.35;}
+  .var-row.current{
+    background:var(--primary);
+  }
+  .var-row.current:hover{background:var(--primary-strong);}
+  .var-row.current .v-code, .var-row.current .v-label{color:var(--on-primary); font-weight:700;}
+  .current-tag{
+    margin-left:auto; font-size:10.5px; font-weight:800; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--on-accent); background:var(--brand-accent); padding:3px 8px; border-radius:100px; flex-shrink:0;
+  }
+
+  .drawer-foot{padding:14px 18px; border-top:1px solid var(--border-soft); background:var(--surface);}
+  .close-btn{
+    width:100%; padding:10px; border-radius:8px; border:1px solid var(--border);
+    background:var(--surface-2); color:var(--ink); font-weight:600; font-size:14px; cursor:pointer;
+  }
+  .close-btn:hover{background:var(--border-soft);}
+
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translate(-50%,12px);
+    background:var(--primary-strong); color:#fff; font-size:13px; padding:10px 16px;
+    border-radius:8px; box-shadow:var(--shadow-lg); opacity:0; pointer-events:none;
+    transition:opacity .15s ease, transform .15s ease; z-index:50; max-width:90vw; text-align:center;
+  }
+  .toast.show{opacity:1; transform:translate(-50%,0);}
+</style>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="crumb">
+      <a href="#">&larr; Monitoring the Future: A Continuing Study of American Youth (12th-Grade Survey), 2019</a>
+    </div>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="page">
+    <div class="eyebrow">Variable <span class="var-code">V1150</span></div>
+    <div class="hero-top">
+      <div class="hero-title-block">
+        <h1 class="var-label">
+          <span class="var-name">00030</span>
+          R's Sex
+        </h1>
+      </div>
+    </div>
+
+    <div class="question-box">
+      <div class="q-label">Question text</div>
+      <p><span class="item-num">Item Number: 00030</span> &nbsp;What is your sex?&nbsp; 1="Male" &nbsp;2="Female"</p>
+    </div>
+
+    <div class="provenance">
+      <div class="provenance-label">Belongs to</div>
+      <div class="prov-chain">
+        <div class="prov-item">
+          <div class="prov-kind">Series</div>
+          <div class="prov-name"><a href="#">Monitoring the Future (MTF) Public-Use Cross-Sectional Datasets</a></div>
+        </div>
+        <div class="prov-item">
+          <div class="prov-kind">Study</div>
+          <div class="prov-name"><a href="#">Monitoring the Future: A Continuing Study of American Youth (12th-Grade Survey), 2019</a></div>
+        </div>
+        <div class="prov-item">
+          <div class="prov-kind">Dataset</div>
+          <div class="prov-name"><a href="#">Peer Interview (Male and Peer) Public-Use Data</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+  <button class="related-btn" id="openDrawer" aria-haspopup="dialog">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h14M3 10h14M3 14h9" stroke-linecap="round"/></svg>
+    All variables in this study
+  </button>
+    </div>
+  </div>
+</div>
+
+<main class="page">
+  <div class="content-grid">
+    <div class="sidebar-col">
+      <div class="panel">
+        <div class="panel-header">
+          <h2>Summary statistics</h2>
+        </div>
+        <div class="stat-list">
+          <div class="stat-row"><span class="stat-name">Minimum</span><span class="stat-value">1.00</span></div>
+          <div class="stat-row"><span class="stat-name">Maximum</span><span class="stat-value">2.00</span></div>
+          <div class="stat-row"><span class="stat-name">Mode</span><span class="stat-value">2.00</span></div>
+          <div class="stat-row"><span class="stat-name">Median</span><span class="stat-value">2.00</span></div>
+          <div class="stat-row"><span class="stat-name">Mean</span><span class="stat-value">1.51</span></div>
+          <div class="stat-row"><span class="stat-name">Standard deviation</span><span class="stat-value">0.50</span></div>
+          <div class="stat-row"><span class="stat-name">Percent missing</span><span class="stat-value">1.07</span></div>
+        </div>
+      </div>
+
+      <div class="notes-box">
+        <div class="notes-box-label">Notes</div>
+        <div class="notes-box-body">
+          <strong>Source</strong>
+          <p>Monitoring the Future: A Continuing Study of American Youth (12th-Grade Survey), 2019. Ann Arbor, MI: Institute for Social Research, University of Michigan [producer and distributor].</p>
+          <strong>Copyright</strong>
+          <p>ICPSR has an FAQ on <a href="#">copyright and survey instruments</a>.</p>
+          <strong>Disclaimer</strong>
+          <p>The frequencies for this variable may not be weighted. They are purely descriptive and may not be representative of the study population. Please use with caution and consult the study documentation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>Frequencies</h2>
+        <span class="sub">N = 14,180</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Value</th>
+              <th>Label</th>
+              <th class="num">Unweighted freq.</th>
+              <th class="pct">%</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">1</td>
+              <td>Male</td>
+              <td class="num">6,805</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:94%"></div></div>
+                  <span class="pct-num">48.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="mono">2</td>
+              <td>Female</td>
+              <td class="num">7,223</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:100%"></div></div>
+                  <span class="pct-num">51.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">9</td>
+              <td>Missing / no answer</td>
+              <td class="num">43</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:6%"></div></div>
+                  <span class="pct-num">0.3%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">98</td>
+              <td>Legitimate skip</td>
+              <td class="num">20</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:4%"></div></div>
+                  <span class="pct-num">0.1%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">-1</td>
+              <td>Refused</td>
+              <td class="num">15</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:3%"></div></div>
+                  <span class="pct-num">0.1%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">97</td>
+              <td>Not applicable</td>
+              <td class="num">12</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:3%"></div></div>
+                  <span class="pct-num">0.1%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">-2</td>
+              <td>Don't know</td>
+              <td class="num">10</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:3%"></div></div>
+                  <span class="pct-num">0.1%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">96</td>
+              <td>Multiple response</td>
+              <td class="num">8</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:2%"></div></div>
+                  <span class="pct-num">0.1%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">-9</td>
+              <td>Blank response</td>
+              <td class="num">7</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:2%"></div></div>
+                  <span class="pct-num">0.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">95</td>
+              <td>Out of range value</td>
+              <td class="num">6</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:2%"></div></div>
+                  <span class="pct-num">0.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">-3</td>
+              <td>Not administered</td>
+              <td class="num">5</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:2%"></div></div>
+                  <span class="pct-num">0.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">94</td>
+              <td>Ambiguous response</td>
+              <td class="num">4</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:2%"></div></div>
+                  <span class="pct-num">0.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">-4</td>
+              <td>Partial interview</td>
+              <td class="num">4</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:2%"></div></div>
+                  <span class="pct-num">0.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">93</td>
+              <td>Item not reached</td>
+              <td class="num">3</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:2%"></div></div>
+                  <span class="pct-num">0.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">-5</td>
+              <td>Data entry error flagged</td>
+              <td class="num">3</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:2%"></div></div>
+                  <span class="pct-num">0.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">92</td>
+              <td>Form not returned</td>
+              <td class="num">2</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:2%"></div></div>
+                  <span class="pct-num">0.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">-6</td>
+              <td>Proxy response excluded</td>
+              <td class="num">2</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:2%"></div></div>
+                  <span class="pct-num">0.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">91</td>
+              <td>Screened out</td>
+              <td class="num">2</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:2%"></div></div>
+                  <span class="pct-num">0.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">-7</td>
+              <td>Terminated early</td>
+              <td class="num">2</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:2%"></div></div>
+                  <span class="pct-num">0.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">90</td>
+              <td>Duplicate case removed</td>
+              <td class="num">1</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:2%"></div></div>
+                  <span class="pct-num">0.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">-8</td>
+              <td>Age ineligible</td>
+              <td class="num">1</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:2%"></div></div>
+                  <span class="pct-num">0.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">89</td>
+              <td>Suppressed for disclosure</td>
+              <td class="num">1</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:2%"></div></div>
+                  <span class="pct-num">0.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="missing-row">
+              <td class="mono">-10</td>
+              <td>Logically assigned</td>
+              <td class="num">1</td>
+              <td class="pct-cell">
+                <div class="pct-wrap">
+                  <div class="meter-track"><div class="meter-fill" style="width:2%"></div></div>
+                  <span class="pct-num">0.0%</span>
+                </div>
+              </td>
+            </tr>
+            <tr class="total-row">
+              <td class="mono">&mdash;</td>
+              <td>Total</td>
+              <td class="num">14,180</td>
+              <td class="pct-cell"><div class="pct-wrap"><span class="pct-num">100.0%</span></div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Other variables in this study">
+  <div class="drawer-head">
+    <div>
+      <h2>Other variables in this study</h2>
+      <div class="hint">This study has variable groups.</div>
+    </div>
+    <button class="icon-btn" id="closeDrawerX" aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l10 10M15 5L5 15" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="drawer-toolbar">
+    <button class="expand-all" id="expandAll">Expand all</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <button class="close-btn" id="closeDrawerBtn">Close</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast">This is a prototype &mdash; navigation isn't wired up.</div>
+
+<script>
+(function(){
+  var groups = [
+    { name:"Survey Information", vars:[
+      {code:"V1", label:"ARCHIVE STUDY NUMBER"},
+      {code:"V2", label:"SURVEY YEAR"},
+      {code:"V3", label:"QUESTIONNAIRE FORM NUMBER"},
+      {code:"V4", label:"CASE WEIGHT"}
+    ]},
+    { name:"Geographic", vars:[
+      {code:"V20", label:"00701:CENSUS REGION"},
+      {code:"V21", label:"00702:MSA STATUS"},
+      {code:"V22", label:"00703:SCHOOL ENROLLMENT SIZE"}
+    ]},
+    { name:"Section A", vars:[
+      {code:"V100", label:"00010:R'S GRADE LEVEL"},
+      {code:"V101", label:"00020:R'S AGE AT SURVEY"},
+      {code:"V102", label:"00021:DATE OF SURVEY ADMINISTRATION"}
+    ]},
+    { name:"Section B", vars:[
+      {code:"V200", label:"00410:CIGARETTE USE, 30-DAY"},
+      {code:"V201", label:"00420:ALCOHOL USE, 30-DAY"},
+      {code:"V202", label:"00430:MARIJUANA USE, 30-DAY"}
+    ]},
+    { name:"Section C", current:true, vars:[
+      {code:"RESPONDENT_AGE", label:"89848:AGE &lt;&gt;18 DICHOTOMY"},
+      {code:"V1150", label:"00030:R'S SEX", current:true},
+      {code:"V1151", label:"00040:R'S RACE B/W/H"},
+      {code:"V1152", label:"00050:R SPD &gt;TIM R-URB"},
+      {code:"V1153", label:"00060:R NOT MARRIED"},
+      {code:"V1155", label:"00090:R'S HSHLD FATHER"},
+      {code:"V1156", label:"00100:R'S HSHLD MOTHER"}
+    ]},
+    { name:"Section D: Substance Use Attitudes", vars:[
+      {code:"V1200", label:"00220:PEER DISAPPROVAL, SMOKING"},
+      {code:"V1201", label:"00221:PERCEIVED RISK, MARIJUANA"},
+      {code:"V1202", label:"00222:AVAILABILITY OF ALCOHOL"}
+    ]},
+    { name:"Section E: Attitudes & Beliefs", vars:[
+      {code:"V1300", label:"00330:IMPORTANCE OF RELIGION"},
+      {code:"V1301", label:"00331:LIFE SATISFACTION"},
+      {code:"V1302", label:"00332:FUTURE OUTLOOK"}
+    ]}
+  ];
+
+  var body = document.getElementById("drawerBody");
+  groups.forEach(function(g, gi){
+    var section = document.createElement("div");
+    section.className = "group" + (g.current ? " current-group" : "");
+
+    var head = document.createElement("button");
+    head.className = "group-head";
+    head.setAttribute("aria-expanded", g.current ? "true" : "false");
+    head.innerHTML =
+      '<span>' + g.name + '</span>' +
+      '<span class="count">' + g.vars.length + '</span>' +
+      '<svg class="chev" width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    var list = document.createElement("div");
+    list.className = "group-list" + (g.current ? " open" : "");
+
+    g.vars.forEach(function(v){
+      var row = document.createElement("div");
+      row.className = "var-row" + (v.current ? " current" : "");
+      row.innerHTML =
+        '<span class="v-code">' + v.code + '</span>' +
+        '<span class="v-label">' + v.label + '</span>' +
+        (v.current ? '<span class="current-tag">Viewing</span>' : '');
+      row.addEventListener("click", function(){
+        if (!v.current) showToast();
+      });
+      list.appendChild(row);
+    });
+
+    head.addEventListener("click", function(){
+      var open = head.getAttribute("aria-expanded") === "true";
+      head.setAttribute("aria-expanded", String(!open));
+      list.classList.toggle("open", !open);
+      syncExpandAllLabel();
+    });
+
+    section.appendChild(head);
+    section.appendChild(list);
+    body.appendChild(section);
+  });
+
+  function allHeads(){ return Array.prototype.slice.call(body.querySelectorAll(".group-head")); }
+  function allLists(){ return Array.prototype.slice.call(body.querySelectorAll(".group-list")); }
+
+  function syncExpandAllLabel(){
+    var heads = allHeads();
+    var allOpen = heads.every(function(h){ return h.getAttribute("aria-expanded") === "true"; });
+    expandAllBtn.textContent = allOpen ? "Collapse all" : "Expand all";
+  }
+
+  var expandAllBtn = document.getElementById("expandAll");
+  expandAllBtn.addEventListener("click", function(){
+    var shouldExpand = expandAllBtn.textContent === "Expand all";
+    allHeads().forEach(function(h){ h.setAttribute("aria-expanded", String(shouldExpand)); });
+    allLists().forEach(function(l){ l.classList.toggle("open", shouldExpand); });
+    expandAllBtn.textContent = shouldExpand ? "Collapse all" : "Expand all";
+  });
+
+  // Drawer open/close
+  var scrim = document.getElementById("scrim");
+  var drawer = document.getElementById("drawer");
+  var openBtn = document.getElementById("openDrawer");
+  var lastFocus = null;
+
+  function openDrawer(){
+    lastFocus = document.activeElement;
+    scrim.classList.add("open");
+    drawer.classList.add("open");
+    document.body.style.overflow = "hidden";
+    document.getElementById("closeDrawerX").focus();
+  }
+  function closeDrawer(){
+    scrim.classList.remove("open");
+    drawer.classList.remove("open");
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  openBtn.addEventListener("click", openDrawer);
+  scrim.addEventListener("click", closeDrawer);
+  document.getElementById("closeDrawerX").addEventListener("click", closeDrawer);
+  document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer();
+  });
+
+  // Toast
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function showToast(){
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 1800);
+  }
+})();
+</script>
